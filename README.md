@@ -11,17 +11,17 @@ Annotated inference examples from the RoadVision AI V2 beta application. The inp
 
 | Pothole (D40) | Transverse crack (D10) |
 | --- | --- |
-| ![Pothole demo prediction](assets/prediction_1.jpg) | ![Transverse crack demo prediction](assets/prediction_2.jpg) |
-
-| Longitudinal crack (D00) | Alligator crack (D20) |
-| --- | --- |
-| ![Longitudinal crack demo prediction](assets/prediction_3.jpg) | ![Alligator crack demo prediction](assets/prediction_5.jpg) |
+| <a href="assets/prediction_1.jpg"><img src="assets/prediction_1.jpg" alt="Pothole demo prediction" width="280"></a> | <a href="assets/prediction_2.jpg"><img src="assets/prediction_2.jpg" alt="Transverse crack demo prediction" width="280"></a> |
+| **Longitudinal crack (D00)** | **Alligator crack (D20)** |
+| <a href="assets/prediction_3.jpg"><img src="assets/prediction_3.jpg" alt="Longitudinal crack demo prediction" width="280"></a> | <a href="assets/prediction_5.jpg"><img src="assets/prediction_5.jpg" alt="Alligator crack demo prediction" width="280"></a> |
 
 ### Mixed road damage
 
-![Mixed road damage demo prediction](assets/prediction_4.jpg)
+<p align="center">
+  <a href="assets/prediction_4.jpg"><img src="assets/prediction_4.jpg" alt="Mixed road damage demo prediction" width="420"></a>
+</p>
 
-These examples demonstrate the application's bounding-box visualization workflow. They do not establish real-world accuracy or replace independent test evaluation.
+Click any image for the full-size output. These examples demonstrate the application's bounding-box visualization workflow. They do not establish real-world accuracy or replace independent test evaluation.
 
 ## Current model and dataset
 
@@ -46,7 +46,36 @@ Supported classes: longitudinal crack (D00), transverse crack (D10), alligator c
 
 ## Architecture
 
-Colab training → best.pt → FastAPI CPU inference → Streamlit HTTP dashboard.
+The application separates cloud model training from lightweight CPU inference and the user-facing dashboard.
+
+```mermaid
+flowchart TD
+    subgraph TRAIN["Model training - Google Colab"]
+        direction TB
+        A["RDD2022: Japan + Czech"] --> B["Preprocess and split dataset"]
+        B --> C["YOLO11s training and validation"]
+        C --> D["Google Drive: best.pt and last.pt"]
+    end
+    D -->|"best.pt for inference"| G["GitHub: source code and model"]
+    G -.-> API
+    G -.-> UI
+    subgraph APP["Inference application"]
+        direction TB
+        U["User uploads road image"] --> UI["Streamlit dashboard"]
+        UI -->|"HTTP POST /predict"| API["FastAPI backend"]
+        API --> M["YOLO11s CPU inference"]
+        M --> R["Bounding boxes, labels and confidence"]
+        R -->|"JSON and annotated image"| UI
+    end
+    classDef data fill:#e8f1ff,stroke:#3974c8,color:#152d4b
+    classDef model fill:#e5f7ed,stroke:#32965b,color:#153b28
+    classDef serving fill:#fff3df,stroke:#b9771f,color:#573807
+    class A,B,G data
+    class C,D,M model
+    class U,UI,API,R serving
+```
+
+**Current:** Colab-trained beta checkpoint and local FastAPI/Streamlit inference. **Planned deployment:** FastAPI on Render and Streamlit on Community Cloud, using this GitHub repository.
 
 ## Windows local run
 
