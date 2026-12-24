@@ -40,12 +40,12 @@
 
 | Resource | Access | Status |
 | --- | --- | --- |
-| Streamlit dashboard | [Local app](http://localhost:8501/) | Local development verified; public URL coming soon |
-| FastAPI Swagger UI | [Local API documentation](http://127.0.0.1:8000/docs#/) | Local development verified |
-| Render-hosted API | Public URL coming soon | Deployment pending |
+| Streamlit dashboard | [Live app](https://roadvision-ai-arif.streamlit.app/) | Public UI running; API reachable |
+| FastAPI Swagger UI | [Live API documentation](https://roadvision-ai-api-tlkn.onrender.com/docs) | Public Swagger UI verified |
+| Render-hosted API | [Health endpoint](https://roadvision-ai-api-tlkn.onrender.com/health) | Free CPU service; checkpoint present |
 | GitHub source code | [Project repository](https://github.com/arif-miah-ai/AI-Powered-Road-Damage-Detection-System) | Available |
 
-The localhost links work on the computer running the services; they are not public cloud URLs.
+Free hosting may have cold starts and limited memory. The public UI and API health check were verified; hosted image prediction still needs a smoke test. Local inference has been demonstrated.
 
 ## Application interface
 
@@ -96,7 +96,7 @@ flowchart TD
     class U,UI,API,R serving
 ```
 
-**Current:** Colab-trained beta checkpoint and local FastAPI/Streamlit inference. **Planned deployment:** FastAPI on Render and Streamlit on Community Cloud, using this GitHub repository.
+**Current:** Colab-trained beta checkpoint; local inference demonstrated. FastAPI is hosted on Render and the Streamlit dashboard on Community Cloud, using this GitHub repository. The hosted health check is verified; cloud inference smoke testing remains pending.
 
 ## Current model and dataset
 
