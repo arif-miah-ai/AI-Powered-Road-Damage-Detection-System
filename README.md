@@ -5,6 +5,24 @@ YOLO11s + FastAPI + Streamlit, with Colab training and CPU inference.
 
 **Release: v2.0.0-beta.1.** Training paused at 28/100 epochs; inference uses the best validation checkpoint at epoch 27. Held-out test results and final model are pending. Not a certified road inspection system.
 
+## Prediction gallery
+
+Annotated inference examples from the RoadVision AI V2 beta application. The input scenes are AI-generated synthetic demonstration images, not held-out test dataset photos.
+
+| Pothole (D40) | Transverse crack (D10) |
+| --- | --- |
+| ![Pothole demo prediction](assets/prediction_1.jpg) | ![Transverse crack demo prediction](assets/prediction_2.jpg) |
+
+| Longitudinal crack (D00) | Alligator crack (D20) |
+| --- | --- |
+| ![Longitudinal crack demo prediction](assets/prediction_3.jpg) | ![Alligator crack demo prediction](assets/prediction_5.jpg) |
+
+### Mixed road damage
+
+![Mixed road damage demo prediction](assets/prediction_4.jpg)
+
+These examples demonstrate the application's bounding-box visualization workflow. They do not establish real-world accuracy or replace independent test evaluation.
+
 ## Current model and dataset
 
 | Item | Value |
