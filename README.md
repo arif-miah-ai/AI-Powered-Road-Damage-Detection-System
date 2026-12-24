@@ -1,48 +1,69 @@
 # RoadVision AI V2 (Beta)
 
-End-to-end road damage detection portfolio prototype by **Arif Miah**.
-YOLO11s + FastAPI + Streamlit, with Colab training and CPU inference.
-
-**Release: v2.0.0-beta.1.** Training paused at 28/100 epochs; inference uses the best validation checkpoint at epoch 27. Held-out test results and final model are pending. Not a certified road inspection system.
-
-## Prediction gallery
-
-Annotated inference examples from the RoadVision AI V2 beta application. The input scenes are AI-generated synthetic demonstration images, not held-out test dataset photos.
-
-| Pothole (D40) | Transverse crack (D10) |
-| --- | --- |
-| <a href="assets/prediction_1.jpg"><img src="assets/prediction_1.jpg" alt="Pothole demo prediction" width="280"></a> | <a href="assets/prediction_2.jpg"><img src="assets/prediction_2.jpg" alt="Transverse crack demo prediction" width="280"></a> |
-| **Longitudinal crack (D00)** | **Alligator crack (D20)** |
-| <a href="assets/prediction_3.jpg"><img src="assets/prediction_3.jpg" alt="Longitudinal crack demo prediction" width="280"></a> | <a href="assets/prediction_5.jpg"><img src="assets/prediction_5.jpg" alt="Alligator crack demo prediction" width="280"></a> |
-
-### Mixed road damage
-
 <p align="center">
-  <a href="assets/prediction_4.jpg"><img src="assets/prediction_4.jpg" alt="Mixed road damage demo prediction" width="420"></a>
+  <strong>AI-Powered Road Damage Detection System</strong><br>
+  YOLO11s · FastAPI · Streamlit · Docker · Google Colab
 </p>
 
-Click any image for the full-size output. These examples demonstrate the application's bounding-box visualization workflow. They do not establish real-world accuracy or replace independent test evaluation.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white" alt="Python 3.11">
+  <img src="https://img.shields.io/badge/YOLO11s-Computer%20Vision-6B46C1" alt="YOLO11s">
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
+  <img src="https://img.shields.io/badge/Docker-Deployment-2496ED?logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/Release-v2.0.0--beta.1-E5A000" alt="Beta release">
+</p>
 
-## Current model and dataset
+<p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#demo-and-api">Demo & API</a> ·
+  <a href="#application-interface">Screenshots</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#current-model-and-dataset">Model & Dataset</a> ·
+  <a href="#prediction-gallery">Predictions</a> ·
+  <a href="#windows-local-run">Setup</a> ·
+  <a href="#developer-and-contact">Contact</a>
+</p>
 
-| Item | Value |
-|---|---|
-| Architecture | YOLO11s |
-| Dataset | RDD2022 Japan + Czech |
-| Train / Validation / Reserved test | 8,053 / 1,736 / 1,734 |
-| Resolution | 640 |
-| Best validation epoch | 27 |
+## Overview
 
-| Metric | Validation, epoch 27 |
-|---|---:|
-| Precision | 52.07% |
-| Recall | 46.96% |
-| mAP@50 | 46.68% |
-| mAP@50–95 | 20.23% |
+**RoadVision AI** is an end-to-end computer vision portfolio prototype by **Arif Miah**. The system detects four types of road damage in images and presents annotated results, confidence scores, class counts, and downloadable reports through a Streamlit dashboard backed by a FastAPI inference service.
 
-These values come from the supplied Colab training log; not an independent test evaluation. The supplied best.pt bytes are unchanged. The ZIP includes no raw dataset, V1 plots, or V1 predictions. Test evaluation is explicitly pending. See results/ and model_metadata.json. Performance on Bangladesh roads is not established.
+- Four damage classes: longitudinal crack, transverse crack, alligator crack, and pothole.
+- Upload an image, adjust confidence and IoU thresholds, and review the original and annotated views.
+- CPU inference with YOLO11s, a REST API, Swagger/OpenAPI documentation, and optional API key protection.
+- Colab training, checkpoint recovery, versioned artifacts, and automated API/metadata tests.
 
-Supported classes: longitudinal crack (D00), transverse crack (D10), alligator crack (D20), pothole (D40).
+> **Development status:** V2 beta uses the best validation checkpoint from epoch 27; 28 of 100 training epochs were completed. Final held-out test evaluation is pending. This is a demonstration prototype, not a certified road inspection system.
+
+## Demo and API
+
+| Resource | Access | Status |
+| --- | --- | --- |
+| Streamlit dashboard | [Local app](http://localhost:8501/) | Local development verified; public URL coming soon |
+| FastAPI Swagger UI | [Local API documentation](http://127.0.0.1:8000/docs#/) | Local development verified |
+| Render-hosted API | Public URL coming soon | Deployment pending |
+| GitHub source code | [Project repository](https://github.com/arif-miah-ai/AI-Powered-Road-Damage-Detection-System) | Available |
+
+The localhost links work on the computer running the services; they are not public cloud URLs.
+
+## Application interface
+
+Actual screenshots of the locally developed V2 beta application. Click each image to open the full-sized screenshot.
+
+### Road damage inspection dashboard
+
+<p align="center">
+  <a href="assets/deshboard.png"><img src="assets/deshboard.png" width="690" alt="RoadVision AI Streamlit inspection dashboard"></a>
+</p>
+
+### Model, dataset and project information
+
+| Model performance | Dataset overview |
+| --- | --- |
+| <a href="assets/model_performance.png"><img src="assets/model_performance.png" width="340" alt="Model performance dashboard"></a> | <a href="assets/dataset.png"><img src="assets/dataset.png" width="340" alt="RDD2022 Japan and Czech dataset dashboard"></a> |
+| **Project information** | **Interactive FastAPI Swagger UI** |
+| <a href="assets/about.png"><img src="assets/about.png" width="340" alt="RoadVision AI about section"></a> | <a href="assets/swagger_ui.png"><img src="assets/swagger_ui.png" width="340" alt="RoadVision AI Swagger API documentation"></a> |
 
 ## Architecture
 
@@ -77,7 +98,49 @@ flowchart TD
 
 **Current:** Colab-trained beta checkpoint and local FastAPI/Streamlit inference. **Planned deployment:** FastAPI on Render and Streamlit on Community Cloud, using this GitHub repository.
 
+## Current model and dataset
+
+| Item | Value |
+|---|---|
+| Architecture | YOLO11s |
+| Dataset | RDD2022 Japan + Czech |
+| Train / Validation / Reserved test | 8,053 / 1,736 / 1,734 |
+| Resolution | 640 |
+| Best validation epoch | 27 |
+
+| Metric | Validation, epoch 27 |
+|---|---:|
+| Precision | 52.07% |
+| Recall | 46.96% |
+| mAP@50 | 46.68% |
+| mAP@50–95 | 20.23% |
+
+These values come from the supplied Colab training log; not an independent test evaluation. The supplied best.pt bytes are unchanged. The ZIP includes no raw dataset, V1 plots, or V1 predictions. Test evaluation is explicitly pending. See results/ and model_metadata.json. Performance on Bangladesh roads is not established.
+
+Supported classes: longitudinal crack (D00), transverse crack (D10), alligator crack (D20), pothole (D40).
+
+## Prediction gallery
+
+Annotated inference examples from the RoadVision AI V2 beta application. The input scenes are AI-generated synthetic demonstration images, not held-out test dataset photos.
+
+| Pothole (D40) | Transverse crack (D10) |
+| --- | --- |
+| <a href="assets/prediction_1.jpg"><img src="assets/prediction_1.jpg" alt="Pothole demo prediction" width="280"></a> | <a href="assets/prediction_2.jpg"><img src="assets/prediction_2.jpg" alt="Transverse crack demo prediction" width="280"></a> |
+| **Longitudinal crack (D00)** | **Alligator crack (D20)** |
+| <a href="assets/prediction_3.jpg"><img src="assets/prediction_3.jpg" alt="Longitudinal crack demo prediction" width="280"></a> | <a href="assets/prediction_5.jpg"><img src="assets/prediction_5.jpg" alt="Alligator crack demo prediction" width="280"></a> |
+
+### Mixed road damage
+
+<p align="center">
+  <a href="assets/prediction_4.jpg"><img src="assets/prediction_4.jpg" alt="Mixed road damage demo prediction" width="420"></a>
+</p>
+
+Click any image for the full-size output. These examples demonstrate the application's bounding-box visualization workflow. They do not establish real-world accuracy or replace independent test evaluation.
+
 ## Windows local run
+
+<details>
+<summary><strong>Expand local installation, testing and run commands</strong></summary>
 
 Open Anaconda Prompt in the extracted roadvision-ai folder. Reuse your existing roadvision-ai environment, or create Python 3.11 and install the requirements:
 
@@ -100,6 +163,9 @@ Visit http://localhost:8501 and upload a road photo. Test the real checkpoint vi
 `python -m scripts.smoke_test "C:\path\to\road.png"`.
 Use one worker and avoid --reload on low-memory laptops.
 
+
+</details>
+
 ## API
 
 - GET / — overview
@@ -107,6 +173,11 @@ Use one worker and avoid --reload on low-memory laptops.
 - GET /model — current model version, classes, validation metrics and test status
 - POST /predict — multipart image, confidence, iou; returns boxes, class counts, model ID and annotated preview
 - Optional X-API-Key on prediction. Images are not intentionally persisted, though the framework may spool uploads temporarily. This demo has no external rate limiter.
+
+## Cloud deployment and GitHub
+
+<details>
+<summary><strong>Expand GitHub, Render and Streamlit deployment notes</strong></summary>
 
 ## GitHub
 
@@ -118,7 +189,7 @@ git add .
 git status
 git commit -m "Release RoadVision AI V2 beta checkpoint"
 git branch -M main
-git remote add origin https://github.com/arif-miah-ai/roadvision-ai.git
+git remote add origin https://github.com/arif-miah-ai/AI-Powered-Road-Damage-Detection-System.git
 git push -u origin main
 ```
 
@@ -141,6 +212,9 @@ ROADVISION_API_KEY = "YOUR_RENDER_SECRET"
 ```
 Use the real Render URL and matching secret. Local inference packages are not installed by the frontend requirements.txt. Wake the API and test upload & annotated output. Add live URL to GitHub only after it works.
 
+
+</details>
+
 ## Upgrade to final V2
 
 Resume the original Colab run from last.pt (not bundled), keep the dataset revision/manifest, and complete training and final test evaluation. Update models/best.pt, metadata files, training history, validation and test metrics, split/country stats if changed, UI captions and tests together. Do not use this beta's validation results as final test results. Change status and version after evaluation, rerun tests and redeploy.
@@ -152,3 +226,17 @@ Training source and pinned dataset metadata are included. Review dataset terms b
 Ultralytics license: https://www.ultralytics.com/license — AGPL-3.0 obligations or Enterprise license may apply to the model/application and client deployments. The package does not make a license grant on your behalf. Confirm a compatible source-code license before public release or offering proprietary delivery.
 
 Use this as an honest prototype example, not a promise of certified accuracy, road safety, or production reliability.
+
+## Developer and contact
+
+**Arif Miah** — AI Engineering and Computer Vision portfolio.
+
+| Platform | Contact |
+| --- | --- |
+| GitHub | [arif-miah-ai](https://github.com/arif-miah-ai) |
+| LinkedIn | [Arif Miah](https://www.linkedin.com/in/arif-miahai/) |
+| Kaggle | [miadul](https://www.kaggle.com/miadul) |
+| Email | [arifmiahaiengineer@gmail.com](mailto:arifmiahaiengineer@gmail.com) |
+
+[Back to top](#roadvision-ai-v2-beta)
+
