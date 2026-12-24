@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: roadvision-ai-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ROADVISION_DEVICE
+        value: cpu
+      - key: ROADVISION_API_KEY
+        sync: false

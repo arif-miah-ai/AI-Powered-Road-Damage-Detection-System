@@ -1,0 +1,34 @@
+{
+  "project": "RoadVision AI",
+  "version": "2.0.0-beta.1",
+  "status": "beta",
+  "model": "YOLO11s",
+  "base_model": "yolo11s.pt",
+  "dataset": "RDD2022 Japan + Czech",
+  "dataset_url": "https://github.com/sekilab/RoadDamageDetector",
+  "dataset_revision": {
+    "repo_id": "ashmeera/rdd2022-yolo",
+    "revision": "6d4e1c25595a0561202e6a890df452f552b5022d"
+  },
+  "classes": [
+    "longitudinal_crack",
+    "transverse_crack",
+    "alligator_crack",
+    "pothole"
+  ],
+  "epochs_requested": 100,
+  "epochs_completed": 28,
+  "checkpoint_epoch": 27,
+  "image_size": 640,
+  "batch": 8,
+  "seed": 42,
+  "ultralytics": "8.3.239",
+  "sha256": "20ad34c45d692f8ad59db6769fd89fdf3c875207bf306362fb69b7323f9366b0",
+  "checkpoint_license": "AGPL-3.0 (Ultralytics model terms; check applicable license)",
+  "limitations": [
+    "Training interrupted after 28 epochs; model is the best validation checkpoint at epoch 27.",
+    "Held-out test evaluation has not been run for this checkpoint.",
+    "No independent Bangladesh road evaluation.",
+    "Bounding boxes do not measure depth or severity."
+  ]
+}

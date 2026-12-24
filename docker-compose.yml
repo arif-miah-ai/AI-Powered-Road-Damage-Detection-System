@@ -1,0 +1,8 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:10000"
+    environment:
+      ROADVISION_DEVICE: cpu
+      ROADVISION_API_KEY: ${ROADVISION_API_KEY:-}

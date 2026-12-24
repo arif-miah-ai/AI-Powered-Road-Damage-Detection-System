@@ -1,0 +1,12 @@
+{
+  "scope": "test",
+  "status": "pending",
+  "model": "YOLO11s",
+  "planned_test_images": 1734,
+  "test_images": 0,
+  "precision": null,
+  "recall": null,
+  "mAP50": null,
+  "mAP50_95": null,
+  "note": "No held-out test evaluation yet. Do not treat validation metrics as test results."
+}

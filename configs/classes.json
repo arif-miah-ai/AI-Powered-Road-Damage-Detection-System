@@ -1,0 +1,17 @@
+{
+  "names": [
+    "longitudinal_crack",
+    "transverse_crack",
+    "alligator_crack",
+    "pothole"
+  ],
+  "rdd_codes": [
+    "D00",
+    "D10",
+    "D20",
+    "D40"
+  ],
+  "imgsz": 640,
+  "default_confidence": 0.25,
+  "default_iou": 0.45
+}
